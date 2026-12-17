@@ -120,6 +120,11 @@ html.bog-sheet-locked .screen__body { overflow: hidden; }
 .kc__hilo > div { display: flex; flex-direction: column; gap: var(--spacing-gap-2x-small); }
 .kc__hi { align-items: flex-end; }
 .kc__hilo-label { font: var(--label-small-weight) var(--label-small-size)/var(--label-small-line-height) var(--font-family-bog); }
+.kc__hilo-label { display: inline-flex; align-items: center; gap: 2px; }
+/* DS price arrows (12px) instead of ↑ ↓ text arrows, which the font draws long */
+.kc__hilo-label::before { content: ""; width: 12px; height: 12px; background: currentColor; -webkit-mask: var(--_i) center / contain no-repeat; mask: var(--_i) center / contain no-repeat; }
+.kc__hi .kc__hilo-label { --_i: var(--bog-i-price-up-12); }
+.kc__lo .kc__hilo-label { --_i: var(--bog-i-price-down-12); }
 .kc__hi .kc__hilo-label { color: var(--text-success); }
 .kc__lo .kc__hilo-label { color: var(--text-error); }
 .kc__hilo-value { font: var(--label-medium-weight) var(--label-medium-size)/var(--label-medium-line-height) var(--font-family-bog); color: var(--text-primary); font-variant-numeric: tabular-nums; }
